@@ -1,0 +1,43 @@
+{
+  "name": "@wintermuted/playdate-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Playdate SDK development — build, run simulator, test, and query SDK docs",
+  "type": "module",
+  "bin": {
+    "playdate-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "playdate",
+    "mcp",
+    "model-context-protocol",
+    "playdate-sdk",
+    "game-development",
+    "lua"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wintermuted/playdate-mcp.git"
+  }
+}
