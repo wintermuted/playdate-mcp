@@ -1,7 +1,7 @@
 {
   "name": "@wintermuted/playdate-mcp",
   "version": "0.1.0",
-  "description": "MCP server for Playdate SDK development — build, run simulator, test, and query SDK docs",
+  "description": "MCP server for coding agents to build Playdate games, launch the simulator, run Lua tests and inspect build errors",
   "type": "module",
   "bin": {
     "playdate-mcp": "./dist/index.js"
