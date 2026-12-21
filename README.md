@@ -131,6 +131,8 @@ npx @modelcontextprotocol/inspector node dist/index.js
 
 CI runs `lint`, `format:check`, `typecheck`, `test`, `build` and `lockfile:check` on every pull request, on the Node line in `.nvmrc` and on Node 24. `package-lock.json` must resolve from the public npm registry. If your npm config uses another registry, run `npm run lockfile:normalize` after changing dependencies.
 
+`.npmrc` sets `strict-allow-scripts=true`, so installing a dependency with an install script fails until it's reviewed. Approve it by name with `npm install-scripts approve --no-allow-scripts-pin <name>` if the build needs it, or deny it with `npm install-scripts deny <name>`. Either records the decision in `allowScripts` in `package.json`.
+
 ## Related
 
 - [playdate-skills](https://github.com/wintermuted/playdate-skills): agent skills for Playdate SDK conventions
