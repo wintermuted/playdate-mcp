@@ -20,6 +20,8 @@ MCP server for Playdate SDK development. TypeScript + `@modelcontextprotocol/sdk
 
 CI runs `lint`, `format:check`, `typecheck`, `test`, `build` and `lockfile:check` on every pull request and ends in the `CI` job. Run `npm run format` to fix formatting. After changing dependencies, run `npm run lockfile:normalize` so `package-lock.json` resolves from the public npm registry.
 
+`.npmrc` sets `strict-allow-scripts=true`: a dependency with an install script fails `npm install` until it's approved by name (`npm install-scripts approve --no-allow-scripts-pin <name>`) or denied (`npm install-scripts deny <name>`). Approve only build tools the package needs. Keep `@types/node` on the lowest line `engines.node` allows (`^24`).
+
 ## Project Structure
 
 ```
