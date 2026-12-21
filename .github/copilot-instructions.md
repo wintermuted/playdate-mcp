@@ -4,25 +4,28 @@ MCP server for Playdate SDK development. TypeScript + `@modelcontextprotocol/sdk
 
 ## Stack
 
-- **Runtime:** Node.js 18+, ESM (`"type": "module"`)
+- **Runtime:** Node.js 24+ (`engines.node`), developed on the `.nvmrc` line, ESM (`"type": "module"`)
 - **MCP SDK:** `@modelcontextprotocol/sdk` v1.x
 - **Input validation:** Zod
 - **Build:** `tsc` → `dist/`
 
 ## Commands
 
-| Task | Command |
-|------|----------|
-| Install | `npm install` |
-| Build | `npm run build` |
-| Start | `node dist/index.js` |
+| Task    | Command                                                  |
+| ------- | -------------------------------------------------------- |
+| Install | `npm install`                                            |
+| Build   | `npm run build`                                          |
+| Start   | `node dist/index.js`                                     |
 | Inspect | `npx @modelcontextprotocol/inspector node dist/index.js` |
+
+CI runs `lint`, `format:check`, `typecheck`, `test`, `build` and `lockfile:check` on every pull request and ends in the `CI` job. Run `npm run format` to fix formatting. After changing dependencies, run `npm run lockfile:normalize` so `package-lock.json` resolves from the public npm registry.
 
 ## Project Structure
 
 ```
 src/
   index.ts    # Entry point — McpServer init, tool registration, transport connect
+test/         # node --test tests; server.test.mjs starts the server and checks its tool list
 dist/         # Compiled output (do not edit manually)
 ```
 

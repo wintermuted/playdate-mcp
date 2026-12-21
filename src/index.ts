@@ -13,14 +13,15 @@ const execFileAsync = promisify(execFile);
 // ---- SDK path resolution -----------------------------------------------
 
 function resolveSdkPath(sdkPath?: string): string {
-  const candidate = sdkPath
-    ?? process.env['PLAYDATE_SDK_PATH']
-    ?? join(process.env['HOME'] ?? '/Users/Shared', 'Developer', 'PlaydateSDK');
+  const candidate =
+    sdkPath ??
+    process.env['PLAYDATE_SDK_PATH'] ??
+    join(process.env['HOME'] ?? '/Users/Shared', 'Developer', 'PlaydateSDK');
 
   if (!existsSync(candidate)) {
     throw new Error(
       `Playdate SDK not found at: ${candidate}. ` +
-      `Set PLAYDATE_SDK_PATH or pass sdkPath explicitly.`
+        `Set PLAYDATE_SDK_PATH or pass sdkPath explicitly.`,
     );
   }
   return candidate;
@@ -55,7 +56,14 @@ server.registerTool(
       sdk = resolveSdkPath(sdkPath);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      return { content: [{ type: 'text' as const, text: JSON.stringify({ success: false, output: msg, pdxPath: null }) }] };
+      return {
+        content: [
+          {
+            type: 'text' as const,
+            text: JSON.stringify({ success: false, output: msg, pdxPath: null }),
+          },
+        ],
+      };
     }
 
     const pdc = join(sdk, 'bin', 'pdc');
@@ -67,13 +75,24 @@ server.registerTool(
         env: { ...process.env, PLAYDATE_SDK_PATH: sdk },
       });
       const output = [stdout, stderr].filter(Boolean).join('\n');
-      return { content: [{ type: 'text' as const, text: JSON.stringify({ success: true, output, pdxPath: out }) }] };
+      return {
+        content: [
+          { type: 'text' as const, text: JSON.stringify({ success: true, output, pdxPath: out }) },
+        ],
+      };
     } catch (err: unknown) {
       const e = err as NodeJS.ErrnoException & { stdout?: string; stderr?: string };
       const output = [e.stdout, e.stderr].filter(Boolean).join('\n');
-      return { content: [{ type: 'text' as const, text: JSON.stringify({ success: false, output, pdxPath: null }) }] };
+      return {
+        content: [
+          {
+            type: 'text' as const,
+            text: JSON.stringify({ success: false, output, pdxPath: null }),
+          },
+        ],
+      };
     }
-  }
+  },
 );
 
 // Tool: run_simulator
@@ -97,7 +116,9 @@ server.registerTool(
       sdk = resolveSdkPath(sdkPath);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      return { content: [{ type: 'text' as const, text: JSON.stringify({ launched: false, error: msg }) }] };
+      return {
+        content: [{ type: 'text' as const, text: JSON.stringify({ launched: false, error: msg }) }],
+      };
     }
 
     const resolvedPdx = resolve(pdxPath ?? join(process.cwd(), 'build', 'game.pdx'));
@@ -107,24 +128,34 @@ server.registerTool(
       'Playdate Simulator.app',
       'Contents',
       'MacOS',
-      'Playdate Simulator'
+      'Playdate Simulator',
     );
 
     if (!existsSync(simulatorBin)) {
       return {
-        content: [{
-          type: 'text' as const,
-          text: JSON.stringify({ launched: false, error: `Simulator binary not found at: ${simulatorBin}` }),
-        }],
+        content: [
+          {
+            type: 'text' as const,
+            text: JSON.stringify({
+              launched: false,
+              error: `Simulator binary not found at: ${simulatorBin}`,
+            }),
+          },
+        ],
       };
     }
 
     if (!existsSync(resolvedPdx)) {
       return {
-        content: [{
-          type: 'text' as const,
-          text: JSON.stringify({ launched: false, error: `PDX bundle not found at: ${resolvedPdx}` }),
-        }],
+        content: [
+          {
+            type: 'text' as const,
+            text: JSON.stringify({
+              launched: false,
+              error: `PDX bundle not found at: ${resolvedPdx}`,
+            }),
+          },
+        ],
       };
     }
 
@@ -132,12 +163,18 @@ server.registerTool(
     child.unref();
 
     return {
-      content: [{
-        type: 'text' as const,
-        text: JSON.stringify({ launched: true, simulatorPath: simulatorBin, pdxPath: resolvedPdx }),
-      }],
+      content: [
+        {
+          type: 'text' as const,
+          text: JSON.stringify({
+            launched: true,
+            simulatorPath: simulatorBin,
+            pdxPath: resolvedPdx,
+          }),
+        },
+      ],
     };
-  }
+  },
 );
 
 // Tool: run_lua_tests
@@ -152,10 +189,7 @@ server.registerTool(
         .string()
         .optional()
         .describe('Directory containing *_test.lua files. Defaults to tests/ in cwd.'),
-      testFile: z
-        .string()
-        .optional()
-        .describe('Path to a specific test file (overrides testDir).'),
+      testFile: z.string().optional().describe('Path to a specific test file (overrides testDir).'),
     }),
   },
   async ({ testDir, testFile }) => {
@@ -167,10 +201,16 @@ server.registerTool(
       const dir = resolve(testDir ?? join(process.cwd(), 'tests'));
       if (!existsSync(dir)) {
         return {
-          content: [{
-            type: 'text' as const,
-            text: JSON.stringify({ passed: 0, failed: 0, output: [`Test directory not found: ${dir}`] }),
-          }],
+          content: [
+            {
+              type: 'text' as const,
+              text: JSON.stringify({
+                passed: 0,
+                failed: 0,
+                output: [`Test directory not found: ${dir}`],
+              }),
+            },
+          ],
         };
       }
       for (const entry of readdirSync(dir)) {
@@ -180,10 +220,12 @@ server.registerTool(
 
     if (luaTestFiles.length === 0) {
       return {
-        content: [{
-          type: 'text' as const,
-          text: JSON.stringify({ passed: 0, failed: 0, output: ['No *_test.lua files found.'] }),
-        }],
+        content: [
+          {
+            type: 'text' as const,
+            text: JSON.stringify({ passed: 0, failed: 0, output: ['No *_test.lua files found.'] }),
+          },
+        ],
       };
     }
 
@@ -207,12 +249,14 @@ server.registerTool(
     }
 
     return {
-      content: [{
-        type: 'text' as const,
-        text: JSON.stringify({ passed, failed, output: outputLines }),
-      }],
+      content: [
+        {
+          type: 'text' as const,
+          text: JSON.stringify({ passed, failed, output: outputLines }),
+        },
+      ],
     };
-  }
+  },
 );
 
 // Tool: get_build_errors
@@ -234,7 +278,9 @@ server.registerTool(
       sdk = resolveSdkPath(sdkPath);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      return { content: [{ type: 'text' as const, text: JSON.stringify({ errors: [], rawOutput: msg }) }] };
+      return {
+        content: [{ type: 'text' as const, text: JSON.stringify({ errors: [], rawOutput: msg }) }],
+      };
     }
 
     const pdc = join(sdk, 'bin', 'pdc');
@@ -267,7 +313,7 @@ server.registerTool(
     }
 
     return { content: [{ type: 'text' as const, text: JSON.stringify({ errors, rawOutput }) }] };
-  }
+  },
 );
 
 // Tool: read_pdxinfo
@@ -276,10 +322,7 @@ server.registerTool(
   {
     description: 'Read and parse the pdxinfo metadata file for a Playdate project.',
     inputSchema: z.object({
-      projectPath: z
-        .string()
-        .optional()
-        .describe('Project root directory. Defaults to cwd.'),
+      projectPath: z.string().optional().describe('Project root directory. Defaults to cwd.'),
     }),
   },
   async ({ projectPath }) => {
@@ -288,10 +331,12 @@ server.registerTool(
 
     if (!existsSync(pdxinfoPath)) {
       return {
-        content: [{
-          type: 'text' as const,
-          text: JSON.stringify({ error: `pdxinfo not found at: ${pdxinfoPath}` }),
-        }],
+        content: [
+          {
+            type: 'text' as const,
+            text: JSON.stringify({ error: `pdxinfo not found at: ${pdxinfoPath}` }),
+          },
+        ],
       };
     }
 
@@ -307,7 +352,7 @@ server.registerTool(
     }
 
     return { content: [{ type: 'text' as const, text: JSON.stringify(metadata) }] };
-  }
+  },
 );
 
 // ---- Connect -----------------------------------------------------------
