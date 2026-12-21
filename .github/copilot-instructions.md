@@ -4,7 +4,7 @@ MCP server for Playdate SDK development. TypeScript + `@modelcontextprotocol/sdk
 
 ## Stack
 
-- **Runtime:** Node.js 18+, ESM (`"type": "module"`)
+- **Runtime:** Node.js 24+ (`engines.node`), developed on the `.nvmrc` line, ESM (`"type": "module"`)
 - **MCP SDK:** `@modelcontextprotocol/sdk` v1.x
 - **Input validation:** Zod
 - **Build:** `tsc` → `dist/`

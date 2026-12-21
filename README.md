@@ -24,7 +24,7 @@ Every input is optional. Paths default to the server's working directory, which 
 
 ## Requirements
 
-- Node.js 18 or later
+- Node.js 24 or later. Development uses the line in `.nvmrc`.
 - Git, to clone this repository
 - The [Playdate SDK](https://play.date/dev/)
 - `PLAYDATE_SDK_PATH` set to your SDK folder. If it is not set, the server tries `~/Developer/PlaydateSDK`. A tool's `sdkPath` input overrides both.
