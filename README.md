@@ -120,7 +120,7 @@ npm start             # start the stdio server (node dist/index.js)
 npm run lint          # lint with oxlint
 npm run format:check  # check formatting with oxfmt; npm run format fixes it
 npm run typecheck     # type-check with tsc
-npm test              # start the server from source and check its tool list
+npm test              # start the server from source and check its tool list, and test the JSDoc lint rules
 ```
 
 `npm start` waits for MCP messages on stdin, so it prints nothing on its own. To call the tools by hand, use the MCP Inspector:
