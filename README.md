@@ -117,7 +117,7 @@ npm install
 npm run build         # compile src/ to dist/ with tsc
 npm run dev           # recompile when files change
 npm start             # start the stdio server (node dist/index.js)
-npm run lint          # lint with oxlint
+npm run lint          # lint with oxlint, including the JSDoc rules
 npm run format:check  # check formatting with oxfmt; npm run format fixes it
 npm run typecheck     # type-check with tsc
 npm test              # start the server from source and check its tool list, and test the JSDoc lint rules
@@ -130,6 +130,8 @@ npx @modelcontextprotocol/inspector node dist/index.js
 ```
 
 CI runs `lint`, `format:check`, `typecheck`, `test`, `build` and `lockfile:check` on every pull request, on the Node line in `.nvmrc` and on Node 24. `package-lock.json` must resolve from the public npm registry. If your npm config uses another registry, run `npm run lockfile:normalize` after changing dependencies.
+
+TypeScript code follows the [wintermuted JSDoc standard](https://github.com/wintermuted/corpo/blob/main/jsdoc/STANDARD.md). `npm run lint` fails when a declaration the standard covers has no doc comment. `.oxlintrc.jsdoc.json` and `tools/jsdoc-scope-plugin.mjs` are copies of corpo's files, so change them in corpo and copy them again.
 
 `.npmrc` sets `strict-allow-scripts=true`, so installing a dependency with an install script fails until it's reviewed. Approve it by name with `npm install-scripts approve --no-allow-scripts-pin <name>` if the build needs it, or deny it with `npm install-scripts deny <name>`. Either records the decision in `allowScripts` in `package.json`.
 
