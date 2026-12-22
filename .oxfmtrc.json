@@ -1,5 +1,12 @@
 {
   "printWidth": 100,
   "singleQuote": true,
-  "ignorePatterns": ["dist", "node_modules", "package-lock.json", "scripts/lockfile-registry.mjs"]
+  "ignorePatterns": [
+    "dist",
+    "node_modules",
+    "package-lock.json",
+    "scripts/lockfile-registry.mjs",
+    "tools/jsdoc-scope-plugin.mjs",
+    "tools/fixtures"
+  ]
 }
