@@ -12,6 +12,13 @@ const execFileAsync = promisify(execFile);
 
 // ---- SDK path resolution -----------------------------------------------
 
+/**
+ * Returns the Playdate SDK folder to use, after checking that it exists.
+ *
+ * @param sdkPath - The SDK folder from a tool's input. Defaults to `PLAYDATE_SDK_PATH`, then to
+ *   `Developer/PlaydateSDK` in `HOME`, or in `/Users/Shared` when `HOME` isn't set.
+ * @throws `Error` if the folder doesn't exist. The message names the folder it checked.
+ */
 function resolveSdkPath(sdkPath?: string): string {
   const candidate =
     sdkPath ??
